@@ -1,0 +1,7 @@
+node_modules/
+models-backup/
+models-compressed/
+compress-models.ps1
+*.log
+.DS_Store
+Thumbs.db

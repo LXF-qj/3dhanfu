@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华夏衣冠 - 汉服文化展示</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            color: #fff;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, transparent 100%);
+        }
+        
+        .header h1 {
+            font-size: 48px;
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 16px;
+            background: linear-gradient(90deg, #f5af19, #f12711, #f5af19);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header p {
+            font-size: 16px;
+            color: rgba(255,255,255,0.6);
+            letter-spacing: 4px;
+        }
+        
+        .dynasty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 30px 80px;
+        }
+        
+        .dynasty-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .dynasty-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(245,175,25,0.5);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .card-images {
+            display: flex;
+            height: 280px;
+            overflow: hidden;
+        }
+        
+        .card-images img {
+            flex: 1;
+            width: 50%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        
+        .dynasty-card:hover .card-images img {
+            transform: scale(1.05);
+        }
+        
+        .card-images .divider {
+            width: 2px;
+            background: linear-gradient(180deg, transparent, rgba(245,175,25,0.5), transparent);
+        }
+        
+        .card-info {
+            padding: 24px;
+            background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.5) 100%);
+        }
+        
+        .card-info h2 {
+            font-size: 28px;
+            font-weight: 400;
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+            color: #f5af19;
+        }
+        
+        .card-info .period {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 12px;
+        }
+        
+        .card-info p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.8;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .card-arrow {
+            position: absolute;
+            right: 24px;
+            bottom: 24px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(245,175,25,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .dynasty-card:hover .card-arrow {
+            background: rgba(245,175,25,0.4);
+            transform: translateX(4px);
+        }
+        
+        .card-arrow svg {
+            width: 20px;
+            height: 20px;
+            fill: #f5af19;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: rgba(255,255,255,0.3);
+            font-size: 13px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 32px; letter-spacing: 4px; }
+            .dynasty-grid { grid-template-columns: 1fr; padding: 20px; }
+            .card-images { height: 200px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>华 夏 衣 冠</h1>
+        <p>探索中华传统服饰之美 · 感受千年文化传承</p>
+    </div>
+    
+    <div class="dynasty-grid" id="dynastyGrid"></div>
+    
+    <div class="footer">
+        <p>华夏衣冠 · 汉服文化展示平台</p>
+    </div>
+
+    <script>
+        const dynasties = [
+            {
+                id: 'xianqin',
+                name: '先 秦',
+                period: '约公元前21世纪 - 公元前221年',
+                description: '先秦时期是汉服的起源阶段，包括夏、商、周（西周、东周/春秋战国）。服饰以上衣下裳为基本形制，深衣开始出现。冠服制度初步形成，以礼制为核心。',
+                maleImg: 'images/先男秦.jpg',
+                femaleImg: 'images/先秦女.png'
+            },
+            {
+                id: 'qinhan',
+                name: '秦 汉',
+                period: '公元前221年 - 公元220年',
+                description: '秦汉时期的服饰以深衣为主，男子多穿袍服，女子则穿曲裾深衣。服饰风格庄重大气，体现了大一统王朝的威严。秦朝尚黑，汉朝则以红色为尊。',
+                maleImg: 'images/秦汉男.jpg',
+                femaleImg: 'images/秦汉女.jpg'
+            },
+            {
+                id: 'weijing',
+                name: '魏 晋',
+                period: '公元220年 - 公元420年',
+                description: '魏晋时期服饰飘逸洒脱，受玄学影响，士人追求自然不羁。男子宽衫大袖，女子则流行襦裙。这一时期的服饰风格对后世影响深远。',
+                maleImg: 'images/魏晋男.jpg',
+                femaleImg: 'images/魏女晋.jpg'
+            },
+            {
+                id: 'tang',
+                name: '唐 朝',
+                period: '公元618年 - 公元907年',
+                description: '唐朝服饰华丽开放，是中国服饰史上的巅峰时期。女子流行齐胸襦裙、大袖衫，男子则穿圆领袍衫。丝绸之路带来了多元文化融合。',
+                maleImg: 'images/唐朝男.jpg',
+                femaleImg: 'images/唐朝女.jpg'
+            },
+            {
+                id: 'song',
+                name: '宋 朝',
+                period: '公元960年 - 公元1279年',
+                description: '宋朝服饰简约典雅，受程朱理学影响，风格趋于内敛。女子流行褙子、百迭裙，男子多穿直裰。服饰色彩淡雅，体现文人气质。',
+                maleImg: 'images/宋男.jpg',
+                femaleImg: 'images/宋女.jpg'
+            },
+            {
+                id: 'mingchao',
+                name: '明 朝',
+                period: '公元1368年 - 公元1644年',
+                description: '明朝服饰恢复汉唐传统，制度完备。男子以直裰、道袍为主，女子流行袄裙、比甲。服饰工艺精湛，刺绣精美，体现了汉族服饰的成熟。',
+                maleImg: 'images/明男.jpg',
+                femaleImg: 'images/明女.jpg'
+            }
+        ];
+
+        const grid = document.getElementById('dynastyGrid');
+        
+        dynasties.forEach(function(dynasty) {
+            var a = document.createElement('a');
+            a.className = 'dynasty-card';
+            a.href = 'dynasty.html#' + dynasty.id;
+            a.innerHTML = '<div class="card-images">' +
+                '<img src="' + dynasty.maleImg + '" alt="' + dynasty.name + '男装" loading="lazy">' +
+                '<div class="divider"></div>' +
+                '<img src="' + dynasty.femaleImg + '" alt="' + dynasty.name + '女装" loading="lazy">' +
+                '</div>' +
+                '<div class="card-info">' +
+                '<h2>' + dynasty.name + '</h2>' +
+                '<div class="period">' + dynasty.period + '</div>' +
+                '<p>' + dynasty.description + '</p>' +
+                '</div>' +
+                '<div class="card-arrow">' +
+                '<svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>' +
+                '</div>';
+            grid.appendChild(a);
+        });
+    </script>
+</body>
+</html>

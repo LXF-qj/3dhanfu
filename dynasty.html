@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>朝代详情 - 华夏衣冠</title>
+    <script type="module" src="https://unpkg.com/@google/model-viewer@3.3.0/dist/model-viewer.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            color: #fff;
+        }
+        
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateX(-4px);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 30px 60px;
+        }
+        
+        .dynasty-header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 0.8s ease;
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .dynasty-header h1 {
+            font-size: 56px;
+            font-weight: 300;
+            letter-spacing: 12px;
+            margin-bottom: 16px;
+            background: linear-gradient(90deg, #f5af19, #f12711, #f5af19);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .dynasty-header .period {
+            font-size: 18px;
+            color: rgba(255,255,255,0.6);
+            letter-spacing: 4px;
+        }
+        
+        .content-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+            animation: fadeIn 1s ease 0.3s both;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .images-container {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .image-card {
+            flex: 1;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .image-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .image-card img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .image-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .image-label {
+            text-align: center;
+            padding: 12px;
+            background: rgba(0,0,0,0.5);
+            font-size: 14px;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .description-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .description-section h2 {
+            font-size: 28px;
+            font-weight: 400;
+            color: #f5af19;
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+        }
+        
+        .description-section p {
+            font-size: 16px;
+            line-height: 2;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 20px;
+        }
+        
+        .details-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 25px;
+            color: rgba(255,255,255,0.8);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+        
+        .tab-btn:hover {
+            background: rgba(245,175,25,0.2);
+            border-color: rgba(245,175,25,0.5);
+        }
+        
+        .tab-btn.active {
+            background: rgba(245,175,25,0.8);
+            border-color: #f5af19;
+            color: #000;
+            font-weight: 500;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .detail-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .detail-card p {
+            font-size: 15px;
+            line-height: 1.9;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 0;
+            text-align: justify;
+        }
+        
+        .model-section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 40px;
+            border: 1px solid rgba(255,255,255,0.1);
+            animation: fadeIn 1s ease 0.6s both;
+        }
+        
+        .model-section h2 {
+            font-size: 24px;
+            font-weight: 400;
+            color: #f5af19;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: 4px;
+        }
+        
+        .models-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .model-viewer-container {
+            width: 100%;
+            height: 500px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .model-viewer-container:hover {
+            border-color: rgba(245,175,25,0.5);
+            box-shadow: 0 5px 20px rgba(245,175,25,0.2);
+        }
+        
+        .model-label {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(245,175,25,0.9);
+            color: #000;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            z-index: 5;
+            letter-spacing: 2px;
+            transition: transform 0.3s ease;
+        }
+        
+        .model-viewer-container:hover .model-label {
+            transform: translateX(-50%) scale(1.05);
+        }
+        
+        model-viewer {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .model-toolbar {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 5;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .model-viewer-container:hover .model-toolbar {
+            opacity: 1;
+        }
+        
+        .toolbar-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(0,0,0,0.6);
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .toolbar-btn:hover {
+            background: rgba(245,175,25,0.8);
+            border-color: #f5af19;
+            transform: scale(1.1);
+        }
+        
+        .toolbar-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+        
+        .toolbar-btn.active {
+            background: rgba(245,175,25,0.6);
+            border-color: #f5af19;
+        }
+        
+        .interaction-hint {
+            position: absolute;
+            bottom: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            color: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 13px;
+            z-index: 5;
+            white-space: nowrap;
+            animation: hintPulse 2s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        .interaction-hint.hidden {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        @keyframes hintPulse {
+            0%, 100% { opacity: 0.8; transform: translateX(-50%) translateY(0); }
+            50% { opacity: 1; transform: translateX(-50%) translateY(-3px); }
+        }
+        
+        .interaction-hint::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 6px solid rgba(0,0,0,0.8);
+        }
+        
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.7);
+            z-index: 10;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255,255,255,0.2);
+            border-top-color: #f5af19;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            color: rgba(255,255,255,0.8);
+            font-size: 16px;
+        }
+        
+        .loading-progress {
+            color: #f5af19;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        
+        .progress-bar {
+            width: 200px;
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 2px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f5af19, #f12711);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+        
+        .load-success {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(76, 175, 80, 0.9);
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            z-index: 15;
+            animation: successPop 0.5s ease;
+        }
+        
+        @keyframes successPop {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: rgba(255,255,255,0.3);
+            font-size: 13px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 40px;
+        }
+        
+        .fullscreen-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .fullscreen-overlay.active {
+            display: flex;
+        }
+        
+        .fullscreen-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .fullscreen-close:hover {
+            background: rgba(255,255,255,0.3);
+            transform: rotate(90deg);
+        }
+        
+        .fullscreen-close svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+        
+        .fullscreen-model {
+            width: 80%;
+            height: 80%;
+        }
+        
+        .fullscreen-label {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(245,175,25,0.9);
+            color: #000;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 3px;
+        }
+        
+        @media (max-width: 768px) {
+            .dynasty-header h1 { font-size: 36px; letter-spacing: 6px; }
+            .content-section { grid-template-columns: 1fr; }
+            .images-container { flex-direction: column; }
+            .image-card img { height: 250px; }
+            .models-grid { grid-template-columns: 1fr; }
+            .model-viewer-container { height: 350px; }
+            .model-toolbar { opacity: 1; }
+            .interaction-hint { font-size: 12px; padding: 8px 15px; }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-btn">← 返回首页</a>
+    
+    <div class="container">
+        <div class="dynasty-header">
+            <h1 id="dynastyName"></h1>
+            <div class="period" id="dynastyPeriod"></div>
+        </div>
+        
+        <div class="content-section">
+            <div class="images-container">
+                <div class="image-card">
+                    <img id="maleImg" src="" alt="男装">
+                    <div class="image-label">男装</div>
+                </div>
+                <div class="image-card">
+                    <img id="femaleImg" src="" alt="女装">
+                    <div class="image-label">女装</div>
+                </div>
+            </div>
+            
+            <div class="description-section">
+                <h2>服饰简介</h2>
+                <p id="dynastyDesc"></p>
+                <div class="details-tabs">
+                    <button class="tab-btn active" data-tab="male">男装特点</button>
+                    <button class="tab-btn" data-tab="female">女装特点</button>
+                    <button class="tab-btn" data-tab="culture">文化内涵</button>
+                </div>
+                <div class="tab-content active" id="maleTab">
+                    <div class="detail-card">
+                        <p id="maleDetails"></p>
+                    </div>
+                </div>
+                <div class="tab-content" id="femaleTab">
+                    <div class="detail-card">
+                        <p id="femaleDetails"></p>
+                    </div>
+                </div>
+                <div class="tab-content" id="cultureTab">
+                    <div class="detail-card">
+                        <p id="cultureDetails"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="model-section">
+            <h2>3D 模型展示</h2>
+            <div class="models-grid">
+                <div class="model-viewer-container" id="maleModelContainer">
+                    <div class="model-label">男装模型</div>
+                    <div class="loading-overlay" id="maleLoadingOverlay">
+                        <div class="loading-spinner"></div>
+                        <div class="loading-text">正在加载男装模型...</div>
+                        <div class="loading-progress" id="maleLoadingProgress">模型文件较大，请耐心等待</div>
+                        <div class="progress-bar">
+                            <div class="progress-bar-fill" id="maleProgressBar"></div>
+                        </div>
+                    </div>
+                    <div class="interaction-hint" id="maleHint">🖱️ 拖拽旋转 · 滚轮缩放 · 右键平移</div>
+                    <model-viewer 
+                        id="maleModel3d" 
+                        alt="男装3D模型" 
+                        auto-rotate 
+                        camera-controls
+                        shadow-intensity="1"
+                        environment-image="neutral"
+                        exposure="1"
+                        camera-orbit="45deg 55deg 2.5m"
+                        min-camera-orbit="auto auto 1m"
+                        max-camera-orbit="auto auto 10m"
+                        interaction-prompt="none"
+                        loading="eager">
+                    </model-viewer>
+                    <div class="model-toolbar">
+                        <button class="toolbar-btn" id="maleResetBtn" title="重置视角">
+                            <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+                        </button>
+                        <button class="toolbar-btn" id="maleRotateBtn" title="切换自动旋转" class="active">
+                            <svg viewBox="0 0 24 24"><path d="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8c-.45-.83-.7-1.79-.7-2.8 0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z"/></svg>
+                        </button>
+                        <button class="toolbar-btn" id="maleFullscreenBtn" title="全屏查看">
+                            <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="model-viewer-container" id="femaleModelContainer">
+                    <div class="model-label">女装模型</div>
+                    <div class="loading-overlay" id="femaleLoadingOverlay">
+                        <div class="loading-spinner"></div>
+                        <div class="loading-text">正在加载女装模型...</div>
+                        <div class="loading-progress" id="femaleLoadingProgress">模型文件较大，请耐心等待</div>
+                        <div class="progress-bar">
+                            <div class="progress-bar-fill" id="femaleProgressBar"></div>
+                        </div>
+                    </div>
+                    <div class="interaction-hint" id="femaleHint">🖱️ 拖拽旋转 · 滚轮缩放 · 右键平移</div>
+                    <model-viewer 
+                        id="femaleModel3d" 
+                        alt="女装3D模型" 
+                        auto-rotate 
+                        camera-controls
+                        shadow-intensity="1"
+                        environment-image="neutral"
+                        exposure="1"
+                        camera-orbit="45deg 55deg 2.5m"
+                        min-camera-orbit="auto auto 1m"
+                        max-camera-orbit="auto auto 10m"
+                        interaction-prompt="none"
+                        loading="eager">
+                    </model-viewer>
+                    <div class="model-toolbar">
+                        <button class="toolbar-btn" id="femaleResetBtn" title="重置视角">
+                            <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+                        </button>
+                        <button class="toolbar-btn" id="femaleRotateBtn" title="切换自动旋转" class="active">
+                            <svg viewBox="0 0 24 24"><path d="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8c-.45-.83-.7-1.79-.7-2.8 0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z"/></svg>
+                        </button>
+                        <button class="toolbar-btn" id="femaleFullscreenBtn" title="全屏查看">
+                            <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="fullscreen-overlay" id="fullscreenOverlay">
+        <button class="fullscreen-close" id="fullscreenClose">
+            <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+        <div class="fullscreen-label" id="fullscreenLabel"></div>
+        <model-viewer 
+            id="fullscreenModel" 
+            class="fullscreen-model"
+            alt="全屏3D模型" 
+            auto-rotate 
+            camera-controls
+            shadow-intensity="1"
+            environment-image="neutral"
+            exposure="1"
+            camera-orbit="45deg 55deg 3m"
+            min-camera-orbit="auto auto 1m"
+            max-camera-orbit="auto auto 15m"
+            interaction-prompt="none">
+        </model-viewer>
+    </div>
+    
+    <div class="footer">
+        <p>华夏衣冠 · 汉服文化展示平台</p>
+    </div>
+
+    <script>
+        const dynasties = {
+            'xianqin': {
+                name: '先 秦',
+                period: '约公元前21世纪 - 公元前221年',
+                description: '先秦时期是汉服的起源阶段，包括夏、商、周（西周、东周/春秋战国）。服饰以上衣下裳为基本形制，深衣开始出现。冠服制度初步形成，以礼制为核心。',
+                details: '【男装特点】上衣下裳制，衣用正色，裳用间色。头戴冠冕，腰束革带。士人多穿深衣，将上衣下裳缝连为一体，曲裾缠绕，庄重典雅。贵族服饰以丝帛为料，庶民则着麻布短衣。',
+                femaleDetails: '【女装特点】曲裾深衣为贵妇常服，绕襟数周，端庄华美。普通女子穿襦裙，上襦下裙，腰系丝带。发髻高挽，插笄为饰。商周时期已有华美的锦绣织物，纹样以云雷纹、回纹为主。',
+                culture: '【文化内涵】先秦服饰承载礼制思想，"衣冠之治"初步形成。服饰等级森严，天子、诸侯、士大夫各有定制。《周礼》详细记载了服饰制度，奠定了华夏衣冠的基础。',
+                maleImg: 'images/先男秦.jpg',
+                femaleImg: 'images/先秦女.png',
+                maleModel: 'models/xianqing_nan.glb',
+                femaleModel: 'models/xianqing_nv.glb'
+            },
+            'qinhan': {
+                name: '秦 汉',
+                period: '公元前221年 - 公元220年',
+                description: '秦汉时期的服饰以深衣为主，男子多穿袍服，女子则穿曲裾深衣。服饰风格庄重大气，体现了大一统王朝的威严。秦朝尚黑，汉朝则以红色为尊。',
+                details: '【男装特点】秦代尚黑，以黑色为尊。汉代袍服成为主流，交领右衽，宽袖大襟。官员以冠帽区分等级，有进贤冠、武冠、法冠等。腰佩绶带，足登翘头履。武士着短衣缚裤，便于骑射。',
+                femaleDetails: '【女装特点】曲裾深衣在西汉盛行，绕襟三匝，曳地而行，尽显端庄。东汉后直裾流行，更加简便。女子发式多样，有堕马髻、飞仙髻等。佩戴步摇、珠翠，妆容精致，额点花钿。',
+                culture: '【文化内涵】秦统一六国后统一服饰制度，汉承秦制并加以完善。丝绸之路开通后，西域服饰元素开始融入，胡服骑射影响了军服形制。服饰成为维护大一统的重要标志。',
+                maleImg: 'images/秦汉男.jpg',
+                femaleImg: 'images/秦汉女.jpg',
+                maleModel: 'models/qinghan_nan.glb',
+                femaleModel: 'models/qinghan_nv.glb'
+            },
+            'weijing': {
+                name: '魏 晋',
+                period: '公元220年 - 公元420年',
+                description: '魏晋时期服饰飘逸洒脱，受玄学影响，士人追求自然不羁。男子宽衫大袖，女子则流行襦裙。这一时期的服饰风格对后世影响深远。',
+                details: '【男装特点】士人崇尚宽衫大袖，袒胸露臂，不拘礼法。衫子对襟，不施祛口，飘逸自如。头戴纶巾或高冠，足穿木屐。竹林七贤的服饰风格成为时代标志，体现"越名教而任自然"的精神。',
+                femaleDetails: '【女装特点】襦裙制盛行，上襦短小，下裙曳地，腰带高系，显得身材修长。大袖翩翩，行动如流风回雪。发型高耸，饰以金钿、步摇。妆容清淡，追求"仙风道骨"之美。',
+                culture: '【文化内涵】魏晋玄学兴起，服饰追求"风骨"与"气韵"。名士不拘礼法，以宽衣博带表达个性解放。佛教传入带来新的纹样，莲花纹、忍冬纹开始流行。这一时期的审美对后世文人服饰影响深远。',
+                maleImg: 'images/魏晋男.jpg',
+                femaleImg: 'images/魏女晋.jpg',
+                maleModel: 'models/weijing_nan.glb',
+                femaleModel: 'models/weijing_nv.glb'
+            },
+            'tang': {
+                name: '唐 朝',
+                period: '公元618年 - 公元907年',
+                description: '唐朝服饰华丽开放，是中国服饰史上的巅峰时期。女子流行齐胸襦裙、大袖衫，男子则穿圆领袍衫。丝绸之路带来了多元文化融合。',
+                details: '【男装特点】圆领袍衫为官民通服，窄袖紧身，便于活动。官员以颜色区分品级：三品以上紫袍，五品以上绯袍，六品以下绿袍。头戴幞头，足蹬乌皮靴。胡服在长安盛行，翻领、窄袖成为时尚。',
+                femaleDetails: '【女装特点】齐胸襦裙最为流行，裙腰高束至胸，裙摆宽大，尽显雍容。大袖衫薄如蝉翼，披帛飘飘。女装开放大胆，袒胸露颈。石榴裙、百鸟裙色彩艳丽。高髻如云，簪花插梳，妆容浓艳华丽。',
+                culture: '【文化内涵】大唐盛世气象万千，服饰兼收并蓄。丝绸之路带来波斯、天竺等异域元素，胡服、胡乐、胡舞风靡长安。服饰色彩鲜艳，纹样丰富，宝相花、缠枝花等新纹样大量出现，体现了盛世的开放与自信。',
+                maleImg: 'images/唐朝男.jpg',
+                femaleImg: 'images/唐朝女.jpg',
+                maleModel: 'models/tang_nan.glb',
+                femaleModel: 'models/tang_nv.glb'
+            },
+            'song': {
+                name: '宋 朝',
+                period: '公元960年 - 公元1279年',
+                description: '宋朝服饰简约典雅，受程朱理学影响，风格趋于内敛。女子流行褙子、百迭裙，男子多穿直裰。服饰色彩淡雅，体现文人气质。',
+                details: '【男装特点】直裰为文人常服，交领大袖，衣长过膝，素雅端庄。官员公服以颜色分等级，紫色最贵。头戴东坡巾、逍遥巾，体现文人雅趣。服饰追求简洁，反对奢靡，与唐代形成鲜明对比。',
+                femaleDetails: '【女装特点】褙子为女子常服，对襟长袖，两侧开衩，罩于襦裙之外，端庄秀丽。百迭裙褶裥细密，行动间如水波荡漾。色彩以素雅为主，鹅黄、浅绿、淡粉最受欢迎。发髻简约，饰以珠翠点缀。',
+                culture: '【文化内涵】程朱理学兴盛，强调"存天理，灭人欲"，服饰趋于保守内敛。但宋代审美精致细腻，追求"清雅"之美。织绣工艺精湛，缂丝、刺绣达到高峰。服饰风格影响了后世明制汉服。',
+                maleImg: 'images/宋男.jpg',
+                femaleImg: 'images/宋女.jpg',
+                maleModel: 'models/song_nan.glb',
+                femaleModel: 'models/song_nv.glb'
+            },
+            'mingchao': {
+                name: '明 朝',
+                period: '公元1368年 - 公元1644年',
+                description: '明朝服饰恢复汉唐传统，制度完备。男子以直裰、道袍为主，女子流行袄裙、比甲。服饰工艺精湛，刺绣精美，体现了汉族服饰的成熟。',
+                details: '【男装特点】直裰、道袍为士人常服，交领大袖，两侧开衩。官员着补服，以补子区分品级：文官用禽，武官用兽。头戴乌纱帽、四方平定巾。服饰制度严格，禁止胡服，恢复汉族传统。',
+                femaleDetails: '【女装特点】袄裙为女子主要服饰，上袄下裙，交领右衽。比甲（马甲）罩于袄外，增添层次感。凤冠霞帔为命妇礼服，华美绝伦。织金妆花、刺绣工艺精湛，纹样有龙凤、花鸟、云纹等。',
+                culture: '【文化内涵】明朝"恢复中华"，服饰制度完备，详细规定了各阶层的穿着。汉服在明代达到成熟，形制规范，工艺精湛。郑和下西洋促进了中外服饰文化交流。明代服饰对韩服、和服、越服都产生了深远影响。',
+                maleImg: 'images/明男.jpg',
+                femaleImg: 'images/明女.jpg',
+                maleModel: 'models/mingchao_nan.glb',
+                femaleModel: 'models/mingchao_nv.glb'
+            }
+        };
+
+        let currentDynasty = null;
+        let maleRotating = true;
+        let femaleRotating = true;
+
+        function loadDynasty() {
+            const hash = window.location.hash.slice(1);
+            
+            if (!hash || !dynasties[hash]) {
+                document.getElementById('dynastyName').textContent = '请选择朝代';
+                document.getElementById('dynastyPeriod').textContent = '从首页选择一个朝代查看详情';
+                document.getElementById('dynastyDesc').textContent = '请点击返回首页，选择您感兴趣的朝代进行浏览。';
+                document.getElementById('maleLoadingOverlay').querySelector('.loading-text').textContent = '请先选择朝代';
+                document.getElementById('femaleLoadingOverlay').querySelector('.loading-text').textContent = '请先选择朝代';
+                document.getElementById('maleLoadingProgress').textContent = '';
+                document.getElementById('femaleLoadingProgress').textContent = '';
+                document.querySelectorAll('.loading-spinner').forEach(function(el) {
+                    el.style.display = 'none';
+                });
+                return;
+            }
+            
+            currentDynasty = dynasties[hash];
+            
+            document.title = currentDynasty.name + ' - 华夏衣冠';
+            document.getElementById('dynastyName').textContent = currentDynasty.name;
+            document.getElementById('dynastyPeriod').textContent = currentDynasty.period;
+            document.getElementById('dynastyDesc').textContent = currentDynasty.description;
+            document.getElementById('maleDetails').textContent = currentDynasty.details;
+            document.getElementById('femaleDetails').textContent = currentDynasty.femaleDetails;
+            document.getElementById('cultureDetails').textContent = currentDynasty.culture;
+            document.getElementById('maleImg').src = currentDynasty.maleImg;
+            document.getElementById('maleImg').alt = currentDynasty.name + '男装';
+            document.getElementById('femaleImg').src = currentDynasty.femaleImg;
+            document.getElementById('femaleImg').alt = currentDynasty.name + '女装';
+            
+            resetTabs();
+            
+            initModel('maleModel3d', 'maleLoadingOverlay', 'maleLoadingProgress', 'maleProgressBar', 'maleHint', currentDynasty.maleModel, currentDynasty.name + '男装3D模型');
+            initModel('femaleModel3d', 'femaleLoadingOverlay', 'femaleLoadingProgress', 'femaleProgressBar', 'femaleHint', currentDynasty.femaleModel, currentDynasty.name + '女装3D模型');
+        }
+
+        function initModel(modelId, overlayId, progressId, progressBarId, hintId, src, alt) {
+            const modelViewer = document.getElementById(modelId);
+            const loadingOverlay = document.getElementById(overlayId);
+            const loadingProgress = document.getElementById(progressId);
+            const progressBar = document.getElementById(progressBarId);
+            const hint = document.getElementById(hintId);
+            
+            if (!modelViewer) return;
+            
+            modelViewer.src = src;
+            modelViewer.alt = alt;
+            
+            modelViewer.addEventListener('load', function() {
+                loadingOverlay.classList.add('hidden');
+                showLoadSuccess(loadingOverlay.parentElement);
+                setTimeout(function() {
+                    hint.classList.add('hidden');
+                }, 5000);
+            });
+            
+            modelViewer.addEventListener('error', function(e) {
+                loadingProgress.textContent = '模型加载失败，请刷新页面重试';
+                console.error('模型加载错误:', e);
+            });
+            
+            modelViewer.addEventListener('progress', function(e) {
+                const progress = Math.round(e.detail.totalProgress * 100);
+                loadingProgress.textContent = '加载进度: ' + progress + '%';
+                if (progressBar) {
+                    progressBar.style.width = progress + '%';
+                }
+            });
+            
+            modelViewer.addEventListener('camera-change', function() {
+                if (hint && !hint.classList.contains('hidden')) {
+                    hint.classList.add('hidden');
+                }
+            });
+        }
+
+        function showLoadSuccess(container) {
+            const success = document.createElement('div');
+            success.className = 'load-success';
+            success.textContent = '✓ 模型加载完成';
+            container.appendChild(success);
+            setTimeout(function() {
+                success.style.opacity = '0';
+                success.style.transition = 'opacity 0.5s ease';
+                setTimeout(function() {
+                    success.remove();
+                }, 500);
+            }, 2000);
+        }
+
+        function resetCamera(modelId) {
+            const modelViewer = document.getElementById(modelId);
+            if (modelViewer) {
+                modelViewer.cameraOrbit = '45deg 55deg 2.5m';
+                modelViewer.cameraTarget = 'auto auto auto';
+                modelViewer.fieldOfView = 'auto';
+            }
+        }
+
+        function toggleAutoRotate(modelId, buttonId) {
+            const modelViewer = document.getElementById(modelId);
+            const button = document.getElementById(buttonId);
+            if (modelViewer) {
+                const isRotating = modelViewer.hasAttribute('auto-rotate');
+                if (isRotating) {
+                    modelViewer.removeAttribute('auto-rotate');
+                    button.classList.remove('active');
+                } else {
+                    modelViewer.setAttribute('auto-rotate', '');
+                    button.classList.add('active');
+                }
+            }
+        }
+
+        function openFullscreen(modelId, label) {
+            const overlay = document.getElementById('fullscreenOverlay');
+            const fullscreenModel = document.getElementById('fullscreenModel');
+            const fullscreenLabel = document.getElementById('fullscreenLabel');
+            const sourceModel = document.getElementById(modelId);
+            
+            if (sourceModel && sourceModel.src) {
+                fullscreenModel.src = sourceModel.src;
+                fullscreenLabel.textContent = label;
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeFullscreen() {
+            const overlay = document.getElementById('fullscreenOverlay');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function resetTabs() {
+            document.querySelectorAll('.tab-btn').forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-content').forEach(function(content) {
+                content.classList.remove('active');
+            });
+            document.querySelector('.tab-btn[data-tab="male"]').classList.add('active');
+            document.getElementById('maleTab').classList.add('active');
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-content').forEach(function(content) {
+                content.classList.remove('active');
+            });
+            document.querySelector('.tab-btn[data-tab="' + tabName + '"]').classList.add('active');
+            document.getElementById(tabName + 'Tab').classList.add('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDynasty();
+
+            document.querySelectorAll('.tab-btn').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    switchTab(this.getAttribute('data-tab'));
+                });
+            });
+
+            document.getElementById('maleResetBtn').addEventListener('click', function() {
+                resetCamera('maleModel3d');
+            });
+            
+            document.getElementById('femaleResetBtn').addEventListener('click', function() {
+                resetCamera('femaleModel3d');
+            });
+            
+            document.getElementById('maleRotateBtn').addEventListener('click', function() {
+                toggleAutoRotate('maleModel3d', 'maleRotateBtn');
+            });
+            
+            document.getElementById('femaleRotateBtn').addEventListener('click', function() {
+                toggleAutoRotate('femaleModel3d', 'femaleRotateBtn');
+            });
+            
+            document.getElementById('maleFullscreenBtn').addEventListener('click', function() {
+                if (currentDynasty) {
+                    openFullscreen('maleModel3d', currentDynasty.name + ' - 男装模型');
+                }
+            });
+            
+            document.getElementById('femaleFullscreenBtn').addEventListener('click', function() {
+                if (currentDynasty) {
+                    openFullscreen('femaleModel3d', currentDynasty.name + ' - 女装模型');
+                }
+            });
+            
+            document.getElementById('fullscreenClose').addEventListener('click', closeFullscreen);
+            
+            document.getElementById('fullscreenOverlay').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeFullscreen();
+                }
+            });
+            
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeFullscreen();
+                }
+            });
+        });
+
+        window.addEventListener('hashchange', loadDynasty);
+    </script>
+</body>
+</html>
