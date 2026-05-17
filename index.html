@@ -322,6 +322,138 @@
             border-top: 1px solid rgba(255,255,255,0.05);
         }
         
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        .modal-container {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 550px;
+            width: 90%;
+            position: relative;
+            animation: modalIn 0.3s ease;
+        }
+        
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.6);
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            line-height: 1;
+        }
+        
+        .modal-close:hover {
+            color: #f5af19;
+            transform: rotate(90deg);
+        }
+        
+        .modal-title {
+            text-align: center;
+            font-size: 22px;
+            color: #f5af19;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+        
+        .modal-image-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-image {
+            width: 100%;
+            max-height: 450px;
+            object-fit: contain;
+            border-radius: 12px;
+            display: block;
+        }
+        
+        .modal-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(0,0,0,0.5);
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-arrow:hover {
+            background: rgba(245,175,25,0.6);
+            border-color: #f5af19;
+        }
+        
+        .modal-arrow-left { left: 10px; }
+        .modal-arrow-right { right: 10px; }
+        
+        .modal-switcher {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .modal-switch-btn {
+            padding: 10px 35px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.05);
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+        }
+        
+        .modal-switch-btn:hover {
+            border-color: rgba(245,175,25,0.5);
+        }
+        
+        .modal-switch-btn.active {
+            background: rgba(245,175,25,0.8);
+            border-color: #f5af19;
+            color: #000;
+            font-weight: 500;
+        }
+        
         @media (max-width: 768px) {
             .header h1 { font-size: 32px; letter-spacing: 4px; }
             .dynasty-grid { grid-template-columns: 1fr; padding: 20px; }
@@ -361,7 +493,25 @@
         <p>华夏衣冠 · 汉服文化展示平台</p>
     </div>
 
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-container">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-title" id="modalTitle">先秦 - 男装</div>
+            <div class="modal-image-wrapper">
+                <button class="modal-arrow modal-arrow-left" id="modalPrev">&#10094;</button>
+                <img class="modal-image" id="modalImage" src="" alt="">
+                <button class="modal-arrow modal-arrow-right" id="modalNext">&#10095;</button>
+            </div>
+            <div class="modal-switcher">
+                <button class="modal-switch-btn active" id="switchMale">男装</button>
+                <button class="modal-switch-btn" id="switchFemale">女装</button>
+            </div>
+        </div>
+    </div>
+
     <script>
+        var didDrag = false;
+
         const dynasties = [
             {
                 id: 'xianqin',
@@ -418,37 +568,49 @@
                 year: '约前21世纪-前221年',
                 dynasty: '先秦',
                 feature: '上衣下裳 · 深衣出现',
-                desc: '汉服起源阶段，冠服制度初步形成，以礼制为核心'
+                desc: '汉服起源阶段，冠服制度初步形成，以礼制为核心',
+                maleImg: 'images/先男秦.jpg',
+                femaleImg: 'images/先秦女.png'
             },
             {
                 year: '前221年-220年',
                 dynasty: '秦汉',
                 feature: '袍服为主 · 曲裾深衣',
-                desc: '大一统服饰规范，秦尚黑、汉尚红，袍服深衣为尊'
+                desc: '大一统服饰规范，秦尚黑、汉尚红，袍服深衣为尊',
+                maleImg: 'images/秦汉男.jpg',
+                femaleImg: 'images/秦汉女.jpg'
             },
             {
                 year: '220年-420年',
                 dynasty: '魏晋',
                 feature: '宽衫大袖 · 飘逸洒脱',
-                desc: '受到玄学的影响深远，追求自然不羁的风骨'
+                desc: '受到玄学的深远影响，追求自然不羁的风骨',
+                maleImg: 'images/魏晋男.jpg',
+                femaleImg: 'images/魏女晋.jpg'
             },
             {
                 year: '618年-907年',
                 dynasty: '唐朝',
                 feature: '圆领袍衫 · 齐胸襦裙',
-                desc: '丝绸之路带来多元融合，服饰华丽开放'
+                desc: '丝绸之路带来多元融合，服饰华丽开放',
+                maleImg: 'images/唐朝男.jpg',
+                femaleImg: 'images/唐朝女.jpg'
             },
             {
                 year: '960年-1279年',
                 dynasty: '宋朝',
                 feature: '直裰褙子 · 简约典雅',
-                desc: '程朱理学影响，风格趋于内敛淡雅，色彩素净'
+                desc: '程朱理学影响，风格趋于内敛淡雅，色彩素净',
+                maleImg: 'images/宋男.jpg',
+                femaleImg: 'images/宋女.jpg'
             },
             {
                 year: '1368年-1644年',
                 dynasty: '明朝',
                 feature: '道袍袄裙 · 恢复汉制',
-                desc: '制度完备，工艺精湛，汉族服饰集大成'
+                desc: '制度完备，工艺精湛，汉族服饰集大成',
+                maleImg: 'images/明男.jpg',
+                femaleImg: 'images/明女.jpg'
             }
         ];
 
@@ -456,9 +618,10 @@
         function initTimeline() {
             const track = document.getElementById('timelineTrack');
             
-            timelineData.forEach(function(item) {
+            timelineData.forEach(function(item, index) {
                 var div = document.createElement('div');
                 div.className = 'timeline-item';
+                div.setAttribute('data-index', index);
                 div.innerHTML = '<div class="timeline-dot"></div>' +
                     '<div class="timeline-content">' +
                     '<div class="timeline-year">' + item.year + '</div>' +
@@ -466,22 +629,29 @@
                     '<div class="timeline-feature">' + item.feature + '</div>' +
                     '<div class="timeline-desc">' + item.desc + '</div>' +
                     '</div>';
+                div.style.cursor = 'pointer';
+                div.addEventListener('click', function(e) {
+                    if (!didDrag) {
+                        openModal(index);
+                    }
+                });
                 track.appendChild(div);
             });
             
             initTimelineDrag();
+            initModal();
         }
 
         // 时间轴拖拽滚动
         function initTimelineDrag() {
             const container = document.getElementById('timelineContainer');
             const track = document.getElementById('timelineTrack');
-            let isDragging = false;
-            let startX = 0;
-            let scrollLeft = 0;
-            let currentTranslateX = 0;
-            let prevTranslateX = 0;
-            let animationID = null;
+            var isDragging = false;
+            var startX = 0;
+            var scrollLeft = 0;
+            var currentTranslateX = 0;
+            var prevTranslateX = 0;
+            var animationID = null;
 
             function getPositionX(event) {
                 return event.type.includes('mouse') ? event.pageX : event.touches[0].clientX;
@@ -500,6 +670,7 @@
 
             container.addEventListener('mousedown', function(e) {
                 isDragging = true;
+                didDrag = false;
                 startX = getPositionX(e);
                 prevTranslateX = currentTranslateX;
                 container.style.cursor = 'grabbing';
@@ -511,6 +682,7 @@
                 e.preventDefault();
                 var currentX = getPositionX(e);
                 var diff = currentX - startX;
+                if (Math.abs(diff) > 5) didDrag = true;
                 currentTranslateX = prevTranslateX + diff;
                 
                 // 限制滚动范围
@@ -534,6 +706,7 @@
             // 触摸事件支持
             container.addEventListener('touchstart', function(e) {
                 isDragging = true;
+                didDrag = false;
                 startX = getPositionX(e);
                 prevTranslateX = currentTranslateX;
                 animationID = requestAnimationFrame(animate);
@@ -543,6 +716,7 @@
                 if (!isDragging) return;
                 var currentX = getPositionX(e);
                 var diff = currentX - startX;
+                if (Math.abs(diff) > 5) didDrag = true;
                 currentTranslateX = prevTranslateX + diff;
                 
                 var maxScroll = 0;
@@ -613,6 +787,77 @@
 
         // 页面加载完成后初始化时间轴
         document.addEventListener('DOMContentLoaded', initTimeline);
+
+        // 弹窗相关
+        var currentModalIndex = 0;
+        var currentGender = 'male';
+
+        function openModal(index) {
+            currentModalIndex = index;
+            currentGender = 'male';
+            updateModalContent();
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function updateModalContent() {
+            var item = timelineData[currentModalIndex];
+            var genderText = currentGender === 'male' ? '男装' : '女装';
+            var imgSrc = currentGender === 'male' ? item.maleImg : item.femaleImg;
+            
+            document.getElementById('modalTitle').textContent = item.dynasty + ' - ' + genderText;
+            document.getElementById('modalImage').src = imgSrc;
+            document.getElementById('modalImage').alt = item.dynasty + genderText;
+            
+            document.getElementById('switchMale').classList.toggle('active', currentGender === 'male');
+            document.getElementById('switchFemale').classList.toggle('active', currentGender === 'female');
+        }
+
+        function switchGender(gender) {
+            currentGender = gender;
+            updateModalContent();
+        }
+
+        function prevDynasty() {
+            currentModalIndex = (currentModalIndex - 1 + timelineData.length) % timelineData.length;
+            updateModalContent();
+        }
+
+        function nextDynasty() {
+            currentModalIndex = (currentModalIndex + 1) % timelineData.length;
+            updateModalContent();
+        }
+
+        function initModal() {
+            document.getElementById('modalClose').addEventListener('click', closeModal);
+            
+            document.getElementById('modalOverlay').addEventListener('click', function(e) {
+                if (e.target === this) closeModal();
+            });
+            
+            document.getElementById('switchMale').addEventListener('click', function() {
+                switchGender('male');
+            });
+            
+            document.getElementById('switchFemale').addEventListener('click', function() {
+                switchGender('female');
+            });
+            
+            document.getElementById('modalPrev').addEventListener('click', prevDynasty);
+            document.getElementById('modalNext').addEventListener('click', nextDynasty);
+            
+            document.addEventListener('keydown', function(e) {
+                if (!document.getElementById('modalOverlay').classList.contains('active')) return;
+                if (e.key === 'Escape') closeModal();
+                if (e.key === 'ArrowLeft') prevDynasty();
+                if (e.key === 'ArrowRight') nextDynasty();
+            });
+        }
     </script>
 </body>
 </html>
