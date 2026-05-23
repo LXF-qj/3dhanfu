@@ -314,6 +314,45 @@
             fill: currentColor;
         }
         
+        .puzzle-section {
+            padding: 60px 0;
+            text-align: center;
+            background: linear-gradient(180deg, transparent 0%, rgba(245,175,25,0.05) 50%, transparent 100%);
+        }
+        
+        .puzzle-section h2 {
+            font-size: 36px;
+            font-weight: 300;
+            letter-spacing: 8px;
+            color: #f5af19;
+            margin-bottom: 10px;
+        }
+        
+        .puzzle-section .subtitle {
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+        }
+        
+        .puzzle-entry-btn {
+            display: inline-block;
+            padding: 16px 50px;
+            background: linear-gradient(135deg, #f5af19, #f12711);
+            color: #fff;
+            font-size: 18px;
+            letter-spacing: 4px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(245,175,25,0.3);
+        }
+        
+        .puzzle-entry-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(245,175,25,0.5);
+        }
+        
         .footer {
             text-align: center;
             padding: 30px;
@@ -461,6 +500,8 @@
             .evolution-section h2 { font-size: 28px; letter-spacing: 4px; }
             .timeline-item { flex: 0 0 240px; }
             .timeline-track { padding: 0 30px; }
+            .puzzle-section h2 { font-size: 28px; letter-spacing: 4px; }
+            .puzzle-entry-btn { padding: 12px 35px; font-size: 16px; }
         }
     </style>
 </head>
@@ -485,6 +526,12 @@
                 <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
             </button>
         </div>
+    </section>
+    
+    <section class="puzzle-section">
+        <h2>趣 味 拼 图</h2>
+        <p class="subtitle">挑战你的观察力 · 拼出汉服之美</p>
+        <a href="puzzle.html" class="puzzle-entry-btn">开始挑战</a>
     </section>
     
     <div class="dynasty-grid" id="dynastyGrid"></div>
