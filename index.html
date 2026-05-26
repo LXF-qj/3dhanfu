@@ -4,538 +4,132 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>华夏衣冠 - 汉服文化展示</title>
+    <link rel="stylesheet" href="styles.css">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body {
-            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+        .hero-section {
             min-height: 100vh;
-            color: #fff;
-        }
-        
-        .header {
-            text-align: center;
-            padding: 60px 20px 40px;
-            background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, transparent 100%);
-        }
-        
-        .header h1 {
-            font-size: 48px;
-            font-weight: 300;
-            letter-spacing: 8px;
-            margin-bottom: 16px;
-            background: linear-gradient(90deg, #f5af19, #f12711, #f5af19);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .header p {
-            font-size: 16px;
-            color: rgba(255,255,255,0.6);
-            letter-spacing: 4px;
-        }
-        
-        .dynasty-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 40px 30px 80px;
-        }
-        
-        .dynasty-card {
-            background: rgba(255,255,255,0.05);
-            border-radius: 16px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: all 0.4s ease;
-            border: 1px solid rgba(255,255,255,0.1);
-            position: relative;
-            text-decoration: none;
-            color: inherit;
-            display: block;
-        }
-        
-        .dynasty-card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(245,175,25,0.5);
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-        }
-        
-        .card-images {
-            display: flex;
-            height: 280px;
-            overflow: hidden;
-        }
-        
-        .card-images img {
-            flex: 1;
-            width: 50%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.4s ease;
-        }
-        
-        .dynasty-card:hover .card-images img {
-            transform: scale(1.05);
-        }
-        
-        .card-images .divider {
-            width: 2px;
-            background: linear-gradient(180deg, transparent, rgba(245,175,25,0.5), transparent);
-        }
-        
-        .card-info {
-            padding: 24px;
-            background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.5) 100%);
-        }
-        
-        .card-info h2 {
-            font-size: 28px;
-            font-weight: 400;
-            letter-spacing: 4px;
-            margin-bottom: 8px;
-            color: #f5af19;
-        }
-        
-        .card-info .period {
-            font-size: 13px;
-            color: rgba(255,255,255,0.5);
-            margin-bottom: 12px;
-        }
-        
-        .card-info p {
-            font-size: 14px;
-            color: rgba(255,255,255,0.7);
-            line-height: 1.8;
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-        
-        .card-arrow {
-            position: absolute;
-            right: 24px;
-            bottom: 24px;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: rgba(245,175,25,0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-        }
-        
-        .dynasty-card:hover .card-arrow {
-            background: rgba(245,175,25,0.4);
-            transform: translateX(4px);
-        }
-        
-        .card-arrow svg {
-            width: 20px;
-            height: 20px;
-            fill: #f5af19;
-        }
-        
-        .evolution-section {
-            padding: 60px 0;
-            background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.3) 50%, transparent 100%);
-        }
-        
-        .evolution-section h2 {
-            text-align: center;
-            font-size: 36px;
-            font-weight: 300;
-            letter-spacing: 8px;
-            color: #f5af19;
-            margin-bottom: 10px;
-        }
-        
-        .evolution-section .subtitle {
-            text-align: center;
-            font-size: 14px;
-            color: rgba(255,255,255,0.5);
-            letter-spacing: 4px;
-            margin-bottom: 40px;
-        }
-        
-        .timeline-container {
-            position: relative;
-            overflow: hidden;
-            padding: 20px 0;
-            cursor: grab;
-        }
-        
-        .timeline-container:active {
-            cursor: grabbing;
-        }
-        
-        .timeline-track {
-            display: flex;
-            gap: 0;
-            padding: 0 60px;
-            transition: transform 0.1s ease-out;
-            will-change: transform;
-        }
-        
-        .timeline-item {
-            flex: 0 0 280px;
-            position: relative;
-            padding-top: 40px;
-        }
-        
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            top: 18px;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, rgba(245,175,25,0.3), rgba(245,175,25,0.8), rgba(245,175,25,0.3));
-        }
-        
-        .timeline-dot {
-            position: absolute;
-            top: 8px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            background: #0f0c29;
-            border: 3px solid #f5af19;
-            z-index: 2;
-            transition: all 0.3s ease;
-        }
-        
-        .timeline-item:hover .timeline-dot {
-            background: #f5af19;
-            box-shadow: 0 0 20px rgba(245,175,25,0.6);
-            transform: translateX(-50%) scale(1.2);
-        }
-        
-        .timeline-content {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 12px;
-            padding: 20px;
-            margin: 15px 10px 0;
-            min-height: 160px;
             display: flex;
             flex-direction: column;
-            transition: all 0.3s ease;
-        }
-        
-        .timeline-item:hover .timeline-content {
-            background: rgba(255,255,255,0.1);
-            border-color: rgba(245,175,25,0.5);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-        
-        .timeline-year {
-            font-size: 12px;
-            color: #f5af19;
-            letter-spacing: 2px;
-            margin-bottom: 8px;
-        }
-        
-        .timeline-dynasty {
-            font-size: 24px;
-            font-weight: 400;
-            letter-spacing: 4px;
-            color: #fff;
-            margin-bottom: 10px;
-        }
-        
-        .timeline-feature {
-            font-size: 14px;
-            color: rgba(255,255,255,0.8);
-            margin-bottom: 8px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-        
-        .timeline-desc {
-            font-size: 13px;
-            color: rgba(255,255,255,0.5);
-            line-height: 1.6;
-            margin-top: auto;
-        }
-        
-        .timeline-hint {
-            text-align: center;
-            margin-top: 20px;
-            font-size: 13px;
-            color: rgba(255,255,255,0.3);
-            letter-spacing: 2px;
-            animation: hintPulse 2s ease-in-out infinite;
-        }
-        
-        @keyframes hintPulse {
-            0%, 100% { opacity: 0.3; }
-            50% { opacity: 0.6; }
-        }
-        
-        .timeline-nav {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 20px;
-        }
-        
-        .timeline-nav-btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            border: 1px solid rgba(255,255,255,0.2);
-            background: rgba(255,255,255,0.05);
-            color: #fff;
-            cursor: pointer;
-            display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.3s ease;
-        }
-        
-        .timeline-nav-btn:hover {
-            background: rgba(245,175,25,0.3);
-            border-color: #f5af19;
-        }
-        
-        .timeline-nav-btn svg {
-            width: 18px;
-            height: 18px;
-            fill: currentColor;
-        }
-        
-        .puzzle-section {
-            padding: 60px 0;
             text-align: center;
-            background: linear-gradient(180deg, transparent 0%, rgba(245,175,25,0.05) 50%, transparent 100%);
-        }
-        
-        .puzzle-section h2 {
-            font-size: 36px;
-            font-weight: 300;
-            letter-spacing: 8px;
-            color: #f5af19;
-            margin-bottom: 10px;
-        }
-        
-        .puzzle-section .subtitle {
-            font-size: 14px;
-            color: rgba(255,255,255,0.5);
-            letter-spacing: 4px;
-            margin-bottom: 30px;
-        }
-        
-        .puzzle-entry-btn {
-            display: inline-block;
-            padding: 16px 50px;
-            background: linear-gradient(135deg, #f5af19, #f12711);
-            color: #fff;
-            font-size: 18px;
-            letter-spacing: 4px;
-            border-radius: 50px;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 30px rgba(245,175,25,0.3);
-        }
-        
-        .puzzle-entry-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(245,175,25,0.5);
-        }
-        
-        .footer {
-            text-align: center;
-            padding: 30px;
-            color: rgba(255,255,255,0.3);
-            font-size: 13px;
-            border-top: 1px solid rgba(255,255,255,0.05);
-        }
-        
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.85);
-            z-index: 1000;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            backdrop-filter: blur(8px);
-        }
-        
-        .modal-overlay.active {
-            display: flex;
-        }
-        
-        .modal-container {
-            background: linear-gradient(135deg, #1a1a2e, #16213e);
-            border: 1px solid rgba(255,255,255,0.15);
-            border-radius: 20px;
-            padding: 30px;
-            max-width: 550px;
-            width: 90%;
+            padding: var(--space-20) var(--space-6) var(--space-16);
             position: relative;
-            animation: modalIn 0.3s ease;
         }
-        
-        @keyframes modalIn {
-            from { opacity: 0; transform: scale(0.9) translateY(20px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        
-        .modal-close {
+        .hero-section::before {
+            content: '';
             position: absolute;
-            top: 15px;
-            right: 20px;
-            background: none;
-            border: none;
-            color: rgba(255,255,255,0.6);
-            font-size: 28px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            line-height: 1;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 50% 40%, rgba(184, 147, 78, 0.06) 0%, transparent 70%),
+                radial-gradient(circle at 50% 50%, rgba(80, 50, 20, 0.1) 0%, transparent 60%);
+            pointer-events: none;
         }
-        
-        .modal-close:hover {
-            color: #f5af19;
-            transform: rotate(90deg);
+        .hero-rule-top {
+            width: 100px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 0 auto var(--space-8);
+            opacity: 0.5;
+            animation: fadeInUp 0.8s var(--ease-out) 0.05s both;
         }
-        
-        .modal-title {
-            text-align: center;
-            font-size: 22px;
-            color: #f5af19;
-            letter-spacing: 4px;
-            margin-bottom: 20px;
-            font-weight: 300;
+        .hero-rule-bottom {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+            margin: var(--space-8) auto 0;
+            opacity: 0.3;
+            animation: fadeInUp 0.8s var(--ease-out) 0.3s both;
         }
-        
-        .modal-image-wrapper {
-            position: relative;
+        .scroll-indicator {
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            margin-bottom: 20px;
-        }
-        
-        .modal-image {
-            width: 100%;
-            max-height: 450px;
-            object-fit: contain;
-            border-radius: 12px;
-            display: block;
-        }
-        
-        .modal-arrow {
+            gap: var(--space-1);
+            animation: fadeInUp 0.8s var(--ease-out) 0.5s both;
             position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 40px;
-            height: 40px;
+            bottom: var(--space-8);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .scroll-dot {
+            width: 4px;
+            height: 4px;
             border-radius: 50%;
-            border: 1px solid rgba(255,255,255,0.3);
-            background: rgba(0,0,0,0.5);
-            color: #fff;
-            font-size: 18px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
+            background: var(--gold);
+            opacity: 0;
+            animation: scrollDot 2s ease-in-out infinite;
         }
-        
-        .modal-arrow:hover {
-            background: rgba(245,175,25,0.6);
-            border-color: #f5af19;
-        }
-        
-        .modal-arrow-left { left: 10px; }
-        .modal-arrow-right { right: 10px; }
-        
-        .modal-switcher {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-        }
-        
-        .modal-switch-btn {
-            padding: 10px 35px;
-            border-radius: 25px;
-            border: 1px solid rgba(255,255,255,0.3);
-            background: rgba(255,255,255,0.05);
-            color: rgba(255,255,255,0.7);
-            font-size: 14px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            letter-spacing: 2px;
-        }
-        
-        .modal-switch-btn:hover {
-            border-color: rgba(245,175,25,0.5);
-        }
-        
-        .modal-switch-btn.active {
-            background: rgba(245,175,25,0.8);
-            border-color: #f5af19;
-            color: #000;
-            font-weight: 500;
-        }
-        
-        @media (max-width: 768px) {
-            .header h1 { font-size: 32px; letter-spacing: 4px; }
-            .dynasty-grid { grid-template-columns: 1fr; padding: 20px; }
-            .card-images { height: 200px; }
-            .evolution-section h2 { font-size: 28px; letter-spacing: 4px; }
-            .timeline-item { flex: 0 0 240px; }
-            .timeline-track { padding: 0 30px; }
-            .puzzle-section h2 { font-size: 28px; letter-spacing: 4px; }
-            .puzzle-entry-btn { padding: 12px 35px; font-size: 16px; }
+        .scroll-dot:nth-child(2) { animation-delay: 0.3s; }
+        .scroll-dot:nth-child(3) { animation-delay: 0.6s; }
+        @keyframes scrollDot {
+            0%, 100% { opacity: 0; transform: translateY(-2px); }
+            50% { opacity: 0.6; transform: translateY(2px); }
         }
     </style>
 </head>
 <body>
-    <div class="header">
-        <h1>华 夏 衣 冠</h1>
-        <p>探索中华传统服饰之美 · 感受千年文化传承</p>
-    </div>
-    
-    <section class="evolution-section">
-        <h2>汉服演化历程</h2>
-        <p class="subtitle">跨越千年的服饰变迁</p>
-        <div class="timeline-container" id="timelineContainer">
-            <div class="timeline-track" id="timelineTrack"></div>
-        </div>
-        <div class="timeline-hint" id="timelineHint">← 按住鼠标左右滑动查看 →</div>
-        <div class="timeline-nav">
-            <button class="timeline-nav-btn" id="timelinePrev" title="向左滚动">
-                <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
-            </button>
-            <button class="timeline-nav-btn" id="timelineNext" title="向右滚动">
-                <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
-            </button>
+    <nav class="nav-bar" id="navBar">
+        <a href="index.html" class="nav-logo">华夏衣冠</a>
+        <ul class="nav-links">
+            <li><a href="#timeline">演化历程</a></li>
+            <li><a href="#gallery">历代服饰</a></li>
+            <li><a href="#puzzle">趣味拼图</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero-section" id="hero">
+        <div class="hero-rule-top"></div>
+        <h1 class="gradient-text" style="animation: fadeInUp 0.8s var(--ease-out) 0.12s both; text-shadow: 0 0 60px var(--gold-glow);">华 夏 衣 冠</h1>
+        <p style="animation: fadeInUp 0.8s var(--ease-out) 0.22s both; font-family: var(--font-display); letter-spacing: 0.3em;">探索中华传统服饰之美 · 感受千年文化传承</p>
+        <div class="hero-rule-bottom"></div>
+        <a href="#timeline" class="scroll-indicator" aria-label="向下滚动">
+            <div class="scroll-dot"></div>
+            <div class="scroll-dot"></div>
+            <div class="scroll-dot"></div>
+        </a>
+    </section>
+
+    <section class="section section-alt" id="timeline">
+        <div class="container">
+            <div class="section-ornament"></div>
+            <h2 class="section-title">汉 服 演 化 历 程</h2>
+            <p class="section-subtitle">跨越千年 · 服饰变迁</p>
+            <div class="timeline-wrapper" id="timelineContainer">
+                <div class="timeline-track" id="timelineTrack"></div>
+            </div>
+            <div class="timeline-hint" id="timelineHint">← 拖拽或滚轮滑动查看 →</div>
+            <div class="timeline-controls">
+                <button class="btn-icon" id="timelinePrev" aria-label="向左滚动" title="向左滚动">
+                    <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                </button>
+                <button class="btn-icon" id="timelineNext" aria-label="向右滚动" title="向右滚动">
+                    <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                </button>
+            </div>
         </div>
     </section>
-    
-    <section class="puzzle-section">
-        <h2>趣 味 拼 图</h2>
-        <p class="subtitle">挑战你的观察力 · 拼出汉服之美</p>
-        <a href="puzzle.html" class="puzzle-entry-btn">开始挑战</a>
+
+    <section class="section" id="gallery">
+        <div class="container">
+            <div class="section-ornament"></div>
+            <h2 class="section-title">历 代 服 饰 展 示</h2>
+            <p class="section-subtitle">点击卡片 · 查看各代华服</p>
+            <div class="card-grid" id="dynastyGrid"></div>
+        </div>
     </section>
-    
-    <div class="dynasty-grid" id="dynastyGrid"></div>
-    
+
+    <section class="section section-alt" id="puzzle">
+        <div class="container">
+            <div class="puzzle-cta">
+                <div class="section-ornament"></div>
+                <h2>趣 味 拼 图</h2>
+                <p>挑战观察力 · 拼出汉服之美</p>
+                <a href="puzzle.html" class="btn btn-primary">开 始 挑 战</a>
+            </div>
+        </div>
+    </section>
+
     <div class="footer">
         <p>华夏衣冠 · 汉服文化展示平台</p>
     </div>
@@ -545,9 +139,9 @@
             <button class="modal-close" id="modalClose">&times;</button>
             <div class="modal-title" id="modalTitle">先秦 - 男装</div>
             <div class="modal-image-wrapper">
-                <button class="modal-arrow modal-arrow-left" id="modalPrev">&#10094;</button>
+                <button class="modal-nav-btn modal-nav-left" id="modalPrev">&#10094;</button>
                 <img class="modal-image" id="modalImage" src="" alt="">
-                <button class="modal-arrow modal-arrow-right" id="modalNext">&#10095;</button>
+                <button class="modal-nav-btn modal-nav-right" id="modalNext">&#10095;</button>
             </div>
             <div class="modal-switcher">
                 <button class="modal-switch-btn active" id="switchMale">男装</button>
@@ -560,344 +154,186 @@
         var didDrag = false;
 
         const dynasties = [
-            {
-                id: 'xianqin',
-                name: '先 秦',
-                period: '约公元前21世纪 - 公元前221年',
-                description: '先秦时期是汉服的起源阶段，包括夏、商、周（西周、东周/春秋战国）。服饰以上衣下裳为基本形制，深衣开始出现。冠服制度初步形成，以礼制为核心。',
-                maleImg: 'images/先男秦.jpg',
-                femaleImg: 'images/先秦女.png'
-            },
-            {
-                id: 'qinhan',
-                name: '秦 汉',
-                period: '公元前221年 - 公元220年',
-                description: '秦汉时期的服饰以深衣为主，男子多穿袍服，女子则穿曲裾深衣。服饰风格庄重大气，体现了大一统王朝的威严。秦朝尚黑，汉朝则以红色为尊。',
-                maleImg: 'images/秦汉男.jpg',
-                femaleImg: 'images/秦汉女.jpg'
-            },
-            {
-                id: 'weijing',
-                name: '魏 晋',
-                period: '公元220年 - 公元420年',
-                description: '魏晋时期服饰飘逸洒脱，受玄学影响，士人追求自然不羁。男子宽衫大袖，女子则流行襦裙。这一时期的服饰风格对后世影响深远。',
-                maleImg: 'images/魏晋男.jpg',
-                femaleImg: 'images/魏女晋.jpg'
-            },
-            {
-                id: 'tang',
-                name: '唐 朝',
-                period: '公元618年 - 公元907年',
-                description: '唐朝服饰华丽开放，是中国服饰史上的巅峰时期。女子流行齐胸襦裙、大袖衫，男子则穿圆领袍衫。丝绸之路带来了多元文化融合。',
-                maleImg: 'images/唐朝男.jpg',
-                femaleImg: 'images/唐朝女.jpg'
-            },
-            {
-                id: 'song',
-                name: '宋 朝',
-                period: '公元960年 - 公元1279年',
-                description: '宋朝服饰简约典雅，受程朱理学影响，风格趋于内敛。女子流行褙子、百迭裙，男子多穿直裰。服饰色彩淡雅，体现文人气质。',
-                maleImg: 'images/宋男.jpg',
-                femaleImg: 'images/宋女.jpg'
-            },
-            {
-                id: 'mingchao',
-                name: '明 朝',
-                period: '公元1368年 - 公元1644年',
-                description: '明朝服饰恢复汉唐传统，制度完备。男子以直裰、道袍为主，女子流行袄裙、比甲。服饰工艺精湛，刺绣精美，体现了汉族服饰的成熟。',
-                maleImg: 'images/明男.jpg',
-                femaleImg: 'images/明女.jpg'
-            }
+            { id: 'xianqin', name: '先 秦', period: '约公元前21世纪 - 公元前221年',
+              description: '先秦时期是汉服的起源阶段，包括夏、商、周（西周、东周/春秋战国）。服饰以上衣下裳为基本形制，深衣开始出现。冠服制度初步形成，以礼制为核心。',
+              maleImg: 'images/先男秦.jpg', femaleImg: 'images/先秦女.png' },
+            { id: 'qinhan', name: '秦 汉', period: '公元前221年 - 公元220年',
+              description: '秦汉时期的服饰以深衣为主，男子多穿袍服，女子则穿曲裾深衣。服饰风格庄重大气，体现了大一统王朝的威严。秦朝尚黑，汉朝则以红色为尊。',
+              maleImg: 'images/秦汉男.jpg', femaleImg: 'images/秦汉女.jpg' },
+            { id: 'weijing', name: '魏 晋', period: '公元220年 - 公元420年',
+              description: '魏晋时期服饰飘逸洒脱，受玄学影响，士人追求自然不羁。男子宽衫大袖，女子则流行襦裙。这一时期的服饰风格对后世影响深远。',
+              maleImg: 'images/魏晋男.jpg', femaleImg: 'images/魏女晋.jpg' },
+            { id: 'tang', name: '唐 朝', period: '公元618年 - 公元907年',
+              description: '唐朝服饰华丽开放，是中国服饰史上的巅峰时期。女子流行齐胸襦裙、大袖衫，男子则穿圆领袍衫。丝绸之路带来了多元文化融合。',
+              maleImg: 'images/唐朝男.jpg', femaleImg: 'images/唐朝女.jpg' },
+            { id: 'song', name: '宋 朝', period: '公元960年 - 公元1279年',
+              description: '宋朝服饰简约典雅，受程朱理学影响，风格趋于内敛。女子流行褙子、百迭裙，男子多穿直裰。服饰色彩淡雅，体现文人气质。',
+              maleImg: 'images/宋男.jpg', femaleImg: 'images/宋女.jpg' },
+            { id: 'mingchao', name: '明 朝', period: '公元1368年 - 公元1644年',
+              description: '明朝服饰恢复汉唐传统，制度完备。男子以直裰、道袍为主，女子流行袄裙、比甲。服饰工艺精湛，刺绣精美，体现了汉族服饰的成熟。',
+              maleImg: 'images/明男.jpg', femaleImg: 'images/明女.jpg' }
         ];
 
         const timelineData = [
-            {
-                year: '约前21世纪-前221年',
-                dynasty: '先秦',
-                feature: '上衣下裳 · 深衣出现',
-                desc: '汉服起源阶段，冠服制度初步形成，以礼制为核心',
-                maleImg: 'images/先男秦.jpg',
-                femaleImg: 'images/先秦女.png'
-            },
-            {
-                year: '前221年-220年',
-                dynasty: '秦汉',
-                feature: '袍服为主 · 曲裾深衣',
-                desc: '大一统服饰规范，秦尚黑、汉尚红，袍服深衣为尊',
-                maleImg: 'images/秦汉男.jpg',
-                femaleImg: 'images/秦汉女.jpg'
-            },
-            {
-                year: '220年-420年',
-                dynasty: '魏晋',
-                feature: '宽衫大袖 · 飘逸洒脱',
-                desc: '受到玄学的深远影响，追求自然不羁的风骨',
-                maleImg: 'images/魏晋男.jpg',
-                femaleImg: 'images/魏女晋.jpg'
-            },
-            {
-                year: '618年-907年',
-                dynasty: '唐朝',
-                feature: '圆领袍衫 · 齐胸襦裙',
-                desc: '丝绸之路带来多元融合，服饰华丽开放',
-                maleImg: 'images/唐朝男.jpg',
-                femaleImg: 'images/唐朝女.jpg'
-            },
-            {
-                year: '960年-1279年',
-                dynasty: '宋朝',
-                feature: '直裰褙子 · 简约典雅',
-                desc: '程朱理学影响，风格趋于内敛淡雅，色彩素净',
-                maleImg: 'images/宋男.jpg',
-                femaleImg: 'images/宋女.jpg'
-            },
-            {
-                year: '1368年-1644年',
-                dynasty: '明朝',
-                feature: '道袍袄裙 · 恢复汉制',
-                desc: '制度完备，工艺精湛，汉族服饰集大成',
-                maleImg: 'images/明男.jpg',
-                femaleImg: 'images/明女.jpg'
-            }
+            { year: '约前21世纪-前221年', dynasty: '先秦', feature: '上衣下裳 · 深衣出现', desc: '汉服起源阶段，冠服制度初步形成，以礼制为核心', maleImg: 'images/先男秦.jpg', femaleImg: 'images/先秦女.png' },
+            { year: '前221年-220年', dynasty: '秦汉', feature: '袍服为主 · 曲裾深衣', desc: '大一统服饰规范，秦尚黑、汉尚红，袍服深衣为尊', maleImg: 'images/秦汉男.jpg', femaleImg: 'images/秦汉女.jpg' },
+            { year: '220年-420年', dynasty: '魏晋', feature: '宽衫大袖 · 飘逸洒脱', desc: '受到玄学的深远影响，追求自然不羁的风骨', maleImg: 'images/魏晋男.jpg', femaleImg: 'images/魏女晋.jpg' },
+            { year: '618年-907年', dynasty: '唐朝', feature: '圆领袍衫 · 齐胸襦裙', desc: '由丝绸之路带来多元融合，使得服饰更加华丽开放', maleImg: 'images/唐朝男.jpg', femaleImg: 'images/唐朝女.jpg' },
+            { year: '960年-1279年', dynasty: '宋朝', feature: '直裰褙子 · 简约典雅', desc: '程朱理学影响，风格趋于内敛淡雅，色彩素净', maleImg: 'images/宋男.jpg', femaleImg: 'images/宋女.jpg' },
+            { year: '1368年-1644年', dynasty: '明朝', feature: '道袍袄裙 · 恢复汉制', desc: '制度完备，纺织工艺更加精湛，汉族服饰集大成', maleImg: 'images/明男.jpg', femaleImg: 'images/明女.jpg' }
         ];
 
-        // 初始化时间轴
         function initTimeline() {
-            const track = document.getElementById('timelineTrack');
-            
+            var track = document.getElementById('timelineTrack');
             timelineData.forEach(function(item, index) {
                 var div = document.createElement('div');
                 div.className = 'timeline-item';
                 div.setAttribute('data-index', index);
-                div.innerHTML = '<div class="timeline-dot"></div>' +
+                div.innerHTML =
+                    '<div class="timeline-dot"></div>' +
                     '<div class="timeline-content">' +
                     '<div class="timeline-year">' + item.year + '</div>' +
-                    '<div class="timeline-dynasty">' + item.dynasty + '</div>' +
+                    '<div class="timeline-dynasty-name">' + item.dynasty + '</div>' +
                     '<div class="timeline-feature">' + item.feature + '</div>' +
                     '<div class="timeline-desc">' + item.desc + '</div>' +
                     '</div>';
-                div.style.cursor = 'pointer';
                 div.addEventListener('click', function(e) {
-                    if (!didDrag) {
-                        openModal(index);
-                    }
+                    if (!didDrag) openModal(index);
                 });
                 track.appendChild(div);
             });
-            
             initTimelineDrag();
             initModal();
         }
 
-        // 时间轴拖拽滚动
         function initTimelineDrag() {
-            const container = document.getElementById('timelineContainer');
-            const track = document.getElementById('timelineTrack');
-            var isDragging = false;
-            var startX = 0;
-            var scrollLeft = 0;
-            var currentTranslateX = 0;
-            var prevTranslateX = 0;
-            var animationID = null;
+            var container = document.getElementById('timelineContainer');
+            var track = document.getElementById('timelineTrack');
+            var isDragging = false, startX = 0, currentTranslateX = 0, prevTranslateX = 0, animationID = null;
 
-            function getPositionX(event) {
-                return event.type.includes('mouse') ? event.pageX : event.touches[0].clientX;
-            }
-
-            function setSliderPosition() {
-                track.style.transform = 'translateX(' + currentTranslateX + 'px)';
-            }
-
-            function animate() {
-                setSliderPosition();
-                if (isDragging) {
-                    animationID = requestAnimationFrame(animate);
-                }
-            }
+            function getX(e) { return e.type.indexOf('mouse') !== -1 ? e.pageX : e.touches[0].clientX; }
+            function setPos() { track.style.transform = 'translateX(' + currentTranslateX + 'px)'; }
+            function anim() { setPos(); if (isDragging) animationID = requestAnimationFrame(anim); }
 
             container.addEventListener('mousedown', function(e) {
-                isDragging = true;
-                didDrag = false;
-                startX = getPositionX(e);
-                prevTranslateX = currentTranslateX;
+                isDragging = true; didDrag = false;
+                startX = getX(e); prevTranslateX = currentTranslateX;
                 container.style.cursor = 'grabbing';
-                animationID = requestAnimationFrame(animate);
+                animationID = requestAnimationFrame(anim);
             });
-
             container.addEventListener('mousemove', function(e) {
                 if (!isDragging) return;
                 e.preventDefault();
-                var currentX = getPositionX(e);
-                var diff = currentX - startX;
+                var diff = getX(e) - startX;
                 if (Math.abs(diff) > 5) didDrag = true;
                 currentTranslateX = prevTranslateX + diff;
-                
-                // 限制滚动范围
-                var maxScroll = 0;
                 var minScroll = -(track.scrollWidth - container.clientWidth);
-                currentTranslateX = Math.max(minScroll, Math.min(maxScroll, currentTranslateX));
+                currentTranslateX = Math.max(minScroll, Math.min(0, currentTranslateX));
             });
+            container.addEventListener('mouseup', endDrag);
+            container.addEventListener('mouseleave', endDrag);
 
-            container.addEventListener('mouseup', function() {
-                isDragging = false;
-                cancelAnimationFrame(animationID);
-                container.style.cursor = 'grab';
-            });
-
-            container.addEventListener('mouseleave', function() {
-                isDragging = false;
-                cancelAnimationFrame(animationID);
-                container.style.cursor = 'grab';
-            });
-
-            // 触摸事件支持
             container.addEventListener('touchstart', function(e) {
-                isDragging = true;
-                didDrag = false;
-                startX = getPositionX(e);
-                prevTranslateX = currentTranslateX;
-                animationID = requestAnimationFrame(animate);
+                isDragging = true; didDrag = false;
+                startX = getX(e); prevTranslateX = currentTranslateX;
+                animationID = requestAnimationFrame(anim);
             }, { passive: true });
-
             container.addEventListener('touchmove', function(e) {
                 if (!isDragging) return;
-                var currentX = getPositionX(e);
-                var diff = currentX - startX;
+                var diff = getX(e) - startX;
                 if (Math.abs(diff) > 5) didDrag = true;
                 currentTranslateX = prevTranslateX + diff;
-                
-                var maxScroll = 0;
                 var minScroll = -(track.scrollWidth - container.clientWidth);
-                currentTranslateX = Math.max(minScroll, Math.min(maxScroll, currentTranslateX));
+                currentTranslateX = Math.max(minScroll, Math.min(0, currentTranslateX));
             }, { passive: true });
+            container.addEventListener('touchend', endDrag);
 
-            container.addEventListener('touchend', function() {
-                isDragging = false;
-                cancelAnimationFrame(animationID);
-            });
-
-            // 鼠标滚轮水平滚动
             container.addEventListener('wheel', function(e) {
                 e.preventDefault();
                 currentTranslateX -= e.deltaY * 0.5;
-                
-                var maxScroll = 0;
                 var minScroll = -(track.scrollWidth - container.clientWidth);
-                currentTranslateX = Math.max(minScroll, Math.min(maxScroll, currentTranslateX));
-                
-                setSliderPosition();
+                currentTranslateX = Math.max(minScroll, Math.min(0, currentTranslateX));
+                setPos();
             }, { passive: false });
 
-            // 导航按钮
-            document.getElementById('timelinePrev').addEventListener('click', function() {
-                currentTranslateX = Math.min(0, currentTranslateX + 300);
-                track.style.transition = 'transform 0.3s ease-out';
-                setSliderPosition();
-                setTimeout(function() {
-                    track.style.transition = 'transform 0.1s ease-out';
-                }, 300);
-            });
+            function endDrag() {
+                isDragging = false;
+                cancelAnimationFrame(animationID);
+                container.style.cursor = 'grab';
+            }
 
+            document.getElementById('timelinePrev').addEventListener('click', function() {
+                currentTranslateX = Math.min(0, currentTranslateX + 320);
+                track.style.transition = 'transform 0.35s var(--ease-out)';
+                setPos();
+                setTimeout(function() { track.style.transition = 'transform 0.1s ease-out'; }, 350);
+            });
             document.getElementById('timelineNext').addEventListener('click', function() {
                 var minScroll = -(track.scrollWidth - container.clientWidth);
-                currentTranslateX = Math.max(minScroll, currentTranslateX - 300);
-                track.style.transition = 'transform 0.3s ease-out';
-                setSliderPosition();
-                setTimeout(function() {
-                    track.style.transition = 'transform 0.1s ease-out';
-                }, 300);
+                currentTranslateX = Math.max(minScroll, currentTranslateX - 320);
+                track.style.transition = 'transform 0.35s var(--ease-out)';
+                setPos();
+                setTimeout(function() { track.style.transition = 'transform 0.1s ease-out'; }, 350);
             });
         }
 
-        // 初始化朝代卡片
-        const grid = document.getElementById('dynastyGrid');
-        
-        dynasties.forEach(function(dynasty) {
+        var grid = document.getElementById('dynastyGrid');
+        dynasties.forEach(function(d) {
             var a = document.createElement('a');
             a.className = 'dynasty-card';
-            a.href = 'dynasty.html#' + dynasty.id;
-            a.innerHTML = '<div class="card-images">' +
-                '<img src="' + dynasty.maleImg + '" alt="' + dynasty.name + '男装" loading="lazy">' +
-                '<div class="divider"></div>' +
-                '<img src="' + dynasty.femaleImg + '" alt="' + dynasty.name + '女装" loading="lazy">' +
+            a.href = 'dynasty.html#' + d.id;
+            a.innerHTML =
+                '<div class="dynasty-card-images">' +
+                '<img src="' + d.maleImg + '" alt="' + d.name + '男装" loading="lazy">' +
+                '<div class="dynasty-card-divider"></div>' +
+                '<img src="' + d.femaleImg + '" alt="' + d.name + '女装" loading="lazy">' +
                 '</div>' +
-                '<div class="card-info">' +
-                '<h2>' + dynasty.name + '</h2>' +
-                '<div class="period">' + dynasty.period + '</div>' +
-                '<p>' + dynasty.description + '</p>' +
+                '<div class="dynasty-card-body">' +
+                '<h3>' + d.name + '</h3>' +
+                '<div class="dynasty-card-period">' + d.period + '</div>' +
+                '<div class="dynasty-card-desc">' + d.description + '</div>' +
                 '</div>' +
-                '<div class="card-arrow">' +
+                '<div class="dynasty-card-arrow">' +
                 '<svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>' +
                 '</div>';
             grid.appendChild(a);
         });
 
-        // 页面加载完成后初始化时间轴
         document.addEventListener('DOMContentLoaded', initTimeline);
 
-        // 弹窗相关
-        var currentModalIndex = 0;
-        var currentGender = 'male';
+        var currentModalIndex = 0, currentGender = 'male';
 
         function openModal(index) {
-            currentModalIndex = index;
-            currentGender = 'male';
+            currentModalIndex = index; currentGender = 'male';
             updateModalContent();
             document.getElementById('modalOverlay').classList.add('active');
             document.body.style.overflow = 'hidden';
         }
-
         function closeModal() {
             document.getElementById('modalOverlay').classList.remove('active');
             document.body.style.overflow = '';
         }
-
         function updateModalContent() {
             var item = timelineData[currentModalIndex];
             var genderText = currentGender === 'male' ? '男装' : '女装';
             var imgSrc = currentGender === 'male' ? item.maleImg : item.femaleImg;
-            
             document.getElementById('modalTitle').textContent = item.dynasty + ' - ' + genderText;
             document.getElementById('modalImage').src = imgSrc;
             document.getElementById('modalImage').alt = item.dynasty + genderText;
-            
             document.getElementById('switchMale').classList.toggle('active', currentGender === 'male');
             document.getElementById('switchFemale').classList.toggle('active', currentGender === 'female');
         }
-
-        function switchGender(gender) {
-            currentGender = gender;
-            updateModalContent();
-        }
-
-        function prevDynasty() {
-            currentModalIndex = (currentModalIndex - 1 + timelineData.length) % timelineData.length;
-            updateModalContent();
-        }
-
-        function nextDynasty() {
-            currentModalIndex = (currentModalIndex + 1) % timelineData.length;
-            updateModalContent();
-        }
+        function switchGender(g) { currentGender = g; updateModalContent(); }
+        function prevDynasty() { currentModalIndex = (currentModalIndex - 1 + timelineData.length) % timelineData.length; updateModalContent(); }
+        function nextDynasty() { currentModalIndex = (currentModalIndex + 1) % timelineData.length; updateModalContent(); }
 
         function initModal() {
             document.getElementById('modalClose').addEventListener('click', closeModal);
-            
-            document.getElementById('modalOverlay').addEventListener('click', function(e) {
-                if (e.target === this) closeModal();
-            });
-            
-            document.getElementById('switchMale').addEventListener('click', function() {
-                switchGender('male');
-            });
-            
-            document.getElementById('switchFemale').addEventListener('click', function() {
-                switchGender('female');
-            });
-            
+            document.getElementById('modalOverlay').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+            document.getElementById('switchMale').addEventListener('click', function() { switchGender('male'); });
+            document.getElementById('switchFemale').addEventListener('click', function() { switchGender('female'); });
             document.getElementById('modalPrev').addEventListener('click', prevDynasty);
             document.getElementById('modalNext').addEventListener('click', nextDynasty);
-            
             document.addEventListener('keydown', function(e) {
                 if (!document.getElementById('modalOverlay').classList.contains('active')) return;
                 if (e.key === 'Escape') closeModal();
@@ -905,6 +341,18 @@
                 if (e.key === 'ArrowRight') nextDynasty();
             });
         }
+
+        var navBar = document.getElementById('navBar');
+        var lastScroll = 0;
+        window.addEventListener('scroll', function() {
+            var current = window.pageYOffset;
+            if (current > 100 && current > lastScroll) {
+                navBar.style.transform = 'translateY(-100%)';
+            } else {
+                navBar.style.transform = 'translateY(0)';
+            }
+            lastScroll = current;
+        });
     </script>
 </body>
 </html>
